@@ -1,6 +1,6 @@
 # Testoverzicht
 
-Laatste volledige run (lokaal, Postgres 16, Node 22, Chromium): **99 unit-/integratietests + 43 end-to-end-/browsertests, allemaal geslaagd.** De CI-workflow (`.github/workflows/ci.yml`) is geschreven maar nog niet op GitHub gedraaid.
+Laatste volledige run (lokaal, Postgres 16, Node 22, Chromium): **103 unit-/integratietests + 45 end-to-end-/browsertests, allemaal geslaagd.** De CI-workflow (`.github/workflows/ci.yml`) is geschreven maar nog niet op GitHub gedraaid.
 
 ```bash
 npm test          # unit/integratie (tests/*.test.ts)

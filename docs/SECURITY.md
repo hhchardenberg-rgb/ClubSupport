@@ -93,9 +93,12 @@ Legenda: **T** = door een geautomatiseerde test gedekt · **I** = geïmplementee
 - GitHub: secret scanning/push protection en Dependabot activeren.
 - Bewaartermijnen, incidentcontact en verwerkingsregister door de club vast te stellen (AVG).
 
-## 5. Bekende afhankelijkheidsmeldingen (`npm audit --omit=dev`)
-- `passkit-generator` → `node-forge` (hoog: handtekeningverificatie met geneste digest) en `joi` (hoog): wij gebruiken `node-forge` alleen voor het **ondertekenen** van passen, niet voor het verifiëren van invoer, en `joi` valideert alleen onze eigen, vaste pass-eigenschappen. Praktisch risico laag, maar volg updates van `passkit-generator`.
-- `drizzle-kit` → oude `esbuild` (matig): alleen build-/ontwikkeltool, draait niet in de runtime.
+## 5. Bekende afhankelijkheidsmeldingen (`npm audit`)
+Stand na de update van november 2026 (Next 16.4.6, Better Auth 1.7.25, zod 4.6.7): **`npm audit --omit=dev` is schoon**; er zijn geen kritieke of hoge meldingen in wat in productie draait. Eerder stonden hier twee kritieke Next.js-lekken (op afstand code uitvoeren via de afbeeldingsroute en via `use cache`; onze code gebruikt geen van beide) en een hoge (server actions kunnen de server overbelasten) voor Next ≤ 16.4.0. Draai `npm audit` na elke update en laat Dependabot de beveiligingsupdates voorstellen.
+
+Wat nog in `npm audit` (inclusief ontwikkeltools) staat, draait nooit in productie:
+- `picomatch` ≤ 4.0.7 (hoog, ReDoS bij glob-patronen) via `vitest`/`vite`: er is nog **geen opgeloste versie**. Alleen de testrunner gebruikt het, met onze eigen vaste patronen. Controleer bij elke update of er een versie beschikbaar is.
+- `esbuild` ≤ 0.24.2 onder `drizzle-kit` is met een `overrides`-regel in `package.json` naar 0.25.12 gezet (matig, alleen de ontwikkelserver van esbuild, die wij niet gebruiken).
 
 ## 6. Resterende risico's (eerlijk samengevat)
 0. **Demo-accounts** (`SEED_DEMO`): bekende accounts met wachtwoorden in de buildlog; alleen voor testen en vóór echt gebruik verwijderen (`SEED_DEMO=remove`).
