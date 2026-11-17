@@ -86,7 +86,7 @@ Legenda: **T** = door een geautomatiseerde test gedekt · **I** = geïmplementee
 | V17 WebRTC | n.v.t. | — |
 
 ## 4. Wat nog externe configuratie vereist
-- Neon-database in een **EU-regio** bevestigen, back-up/point-in-time-herstel van het gekozen plan controleren en een herstel **testen** (niet gedaan).
+- Neon-database: **bevestigd in Frankfurt (`fra1`, EU)** en de Vercel-functies draaien ook in `fra1` (november 2026; `x-vercel-id` toont `…::fra1::…`; de regio in de runtimelogs is de regio van de inkomende verbinding, niet van de functie). Plan: Neon Free, met een kort herstelvenster; daarom een nachtelijke versleutelde back-up met terugzettest (zie runbook, punt 5). Het instellen van de GitHub-geheimen en een eerste testrun zijn nog door de club te doen.
 - Resend: afzenderdomein (SPF/DKIM) en `EMAIL_MODE=live`; nu alleen testmodus.
 - `CRON_SECRET` is ingesteld in Vercel (Production, gevoelig); zonder secret zijn de cron-endpoints dicht en draaien mail-retry en opruimen niet. Roteer het bij vermoeden van lekken.
 - Productiedomein en eventuele Vercel Deployment Protection-instellingen (controleer dat de productie-URL publiek bereikbaar is voor leden).
