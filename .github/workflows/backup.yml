@@ -39,7 +39,7 @@ jobs:
           RESTORE_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
           SOURCE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: scripts/backup/restore-test.sh clubsupport-*.dump.gpg
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: clubsupport-backup
           path: clubsupport-*.dump.gpg
